@@ -177,7 +177,7 @@ public class VAssignGenericAmount {
 
         // Final UI layout
         pnlMain.setLayout(new MigLayout("insets 0, gap 0, wrap 2, ax center"));
-        pnlMain.add(pnlSource, "w 125px!, h 160px!, gap 50px 0 0 15px");
+        pnlMain.add(pnlSource, "w 145px!, h 170px!, gap 50px 0 0 15px");
         pnlMain.add(pnlInfo, "gap 20px 0 0 15px");
         pnlMain.add(scrTargets, "w 96%!, gap 2% 0 0 0, pushy, growy, ax center, span 2");
 
