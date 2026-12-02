@@ -154,9 +154,9 @@ public class FDeckViewer extends FDialog {
             height = 600;
         }
         else {
-            GraphicsDevice gd = this.getGraphicsConfiguration().getDevice();
-            width = (int)(gd.getDisplayMode().getWidth() * 0.7);
-            height = (int)(gd.getDisplayMode().getHeight() * 0.8);
+            Rectangle screenBounds = this.getGraphicsConfiguration().getBounds();
+            width = (int)(screenBounds.width * 0.7);
+            height = (int)(screenBounds.height * 0.8);
         }
 
         this.setPreferredSize(new Dimension(width, height));
