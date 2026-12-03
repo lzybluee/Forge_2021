@@ -122,7 +122,7 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars {
 
     private GameEntity entityAttachedTo;
 
-    private final Map<StaticAbility, CardPlayOption> mayPlay = Maps.newHashMap();
+    private final Map<StaticAbility, CardPlayOption> mayPlay = Maps.newLinkedHashMap();
 
     // changes by AF animate and continuous static effects
 

@@ -2,8 +2,7 @@ package forge.sound;
 
 import java.io.File;
 import java.io.FilenameFilter;
-
-import forge.util.MyRandom;
+import java.util.Random;
 
 public enum MusicPlaylist {
     MENUS("menus/"),
@@ -49,7 +48,7 @@ public enum MusicPlaylist {
         else { //determine filename randomly from playlist
             int newIndex;
             do {
-                newIndex = MyRandom.getRandom().nextInt(filenames.length);
+                newIndex = new Random().nextInt(filenames.length);
             } while (newIndex == mostRecentTrackIdx); //ensure a different track is chosen than the last one
 
             mostRecentTrackIdx = newIndex;

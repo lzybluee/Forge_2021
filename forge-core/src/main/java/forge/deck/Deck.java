@@ -130,7 +130,8 @@ public class Deck extends DeckBase implements Iterable<Entry<DeckSection, CardPo
             Collections.sort(result, new Comparator<PaperCard>() {
                 @Override
                 public int compare(final PaperCard c1, final PaperCard c2) {
-                    return Boolean.compare(c1.getRules().canBeSignatureSpell(), c2.getRules().canBeSignatureSpell());
+                    int cmp = Boolean.compare(c1.getRules().canBeSignatureSpell(), c2.getRules().canBeSignatureSpell());
+                    return cmp != 0 ? cmp : c1.compareTo(c2);
                 }
             });
         }

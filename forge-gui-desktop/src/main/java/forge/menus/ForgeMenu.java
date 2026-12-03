@@ -17,6 +17,7 @@ import forge.Singletons;
 import forge.gui.GuiUtils;
 import forge.screens.home.online.OnlineMenu;
 import forge.util.Localizer;
+import forge.util.MyRandom;
 import forge.util.ReflectionUtil;
 
 
@@ -24,6 +25,8 @@ public final class ForgeMenu {
 
     private JPopupMenu popupMenu;
     private IMenuProvider provider;
+    private JMenuItem reloadSeedItem;
+    private JMenuItem deleteSeedItem;
     private static HashMap<KeyStroke, JMenuItem> activeShortcuts = new HashMap<>();
 
     public ForgeMenu() {
@@ -60,7 +63,9 @@ public final class ForgeMenu {
                 Singletons.getView().getNavigationBar().onForgeMenuHidden();
             }
             @Override
-            public void popupMenuWillBecomeVisible(PopupMenuEvent popupMenuEvent) {}
+            public void popupMenuWillBecomeVisible(PopupMenuEvent popupMenuEvent) {
+                updateSeedItems();
+            }
             @Override
             public void popupMenuCanceled(PopupMenuEvent popupMenuEvent) {}
         });
@@ -77,6 +82,11 @@ public final class ForgeMenu {
         add(HelpMenu.getMenu());
         addSeparator();
         add(OnlineMenu.getMenu());
+        addSeparator();
+        reloadSeedItem = getMenuItem_ReloadSeed();
+        add(reloadSeedItem);
+        deleteSeedItem = getMenuItem_DeleteSeed();
+        add(deleteSeedItem);
         addSeparator();
         add(getMenuItem_Restart());
         add(getMenuItem_Exit());
@@ -123,6 +133,44 @@ public final class ForgeMenu {
             }
         }
         return false;
+    }
+
+    private void updateSeedItems() {
+        boolean hasSeed = MyRandom.hasSeed();
+        reloadSeedItem.setEnabled(hasSeed);
+        deleteSeedItem.setEnabled(hasSeed);
+    }
+
+    private static JMenuItem getMenuItem_ReloadSeed() {
+        JMenuItem menuItem = new JMenuItem("Reload Seed");
+        menuItem.setMnemonic(KeyEvent.VK_S);
+        menuItem.addActionListener(getReloadSeedAction());
+        return menuItem;
+    }
+
+    private static ActionListener getReloadSeedAction() {
+        return new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MyRandom.reloadSeed();
+            }
+        };
+    }
+
+    private static JMenuItem getMenuItem_DeleteSeed() {
+        JMenuItem menuItem = new JMenuItem("Delete Seed");
+        menuItem.setMnemonic(KeyEvent.VK_D);
+        menuItem.addActionListener(getDeleteSeedAction());
+        return menuItem;
+    }
+
+    private static ActionListener getDeleteSeedAction() {
+        return new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MyRandom.deleteSeed();
+            }
+        };
     }
 
     private static JMenuItem getMenuItem_Restart() {

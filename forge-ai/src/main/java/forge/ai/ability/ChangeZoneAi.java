@@ -2077,7 +2077,7 @@ public class ChangeZoneAi extends SpellAbilityAi {
                 }
             }
 
-            final Map<CardType.CoreType, Integer> typesInDeck = Maps.newHashMap();
+            final Map<CardType.CoreType, Integer> typesInDeck = Maps.newEnumMap(CardType.CoreType.class);
             for (final Card c : scanList) {
                 for (CardType.CoreType ct : c.getType().getCoreTypes()) {
                     if (presentTypes.contains(ct)) {

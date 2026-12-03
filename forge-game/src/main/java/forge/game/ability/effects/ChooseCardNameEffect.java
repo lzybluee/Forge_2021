@@ -22,6 +22,7 @@ import forge.game.spellability.SpellAbility;
 import forge.game.spellability.TargetRestrictions;
 import forge.util.Aggregates;
 import forge.util.Localizer;
+import forge.util.MyRandom;
 
 public class ChooseCardNameEffect extends SpellAbilityEffect {
 
@@ -110,7 +111,7 @@ public class ChooseCardNameEffect extends SpellAbilityEffect {
                     String [] names = sa.getParam("ChooseFromList").split(",");
                     if (sa.hasParam("Draft")) {
                         List<String> options = Arrays.asList(names);
-                        Collections.shuffle(options);
+                        Collections.shuffle(options, MyRandom.getRandom());
                         List<String> draftChoices = options.subList(0,3);
                         names = draftChoices.toArray(new String[0]);
                     }
