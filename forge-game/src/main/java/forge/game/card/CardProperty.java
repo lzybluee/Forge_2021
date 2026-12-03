@@ -4,7 +4,7 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import forge.StaticData;
-import forge.card.CardDb;
+import forge.card.CardEdition;
 import forge.card.ColorSet;
 import forge.card.MagicColor;
 import forge.card.mana.ManaCost;
@@ -1915,9 +1915,14 @@ public class CardProperty {
             }
         } else if (property.startsWith("set")) {
             final String setCode = property.substring(3, 6);
-            final PaperCard setCard = StaticData.instance().getCommonCards().getCardFromEditions(card.getName(),
-                                                                                     CardDb.CardArtPreference.ORIGINAL_ART_ALL_EDITIONS);
-            if (!setCard.getEdition().equals(setCode)) {
+            CardEdition first = null;
+            for (PaperCard pc : StaticData.instance().getCommonCards().getAllCards(card.getName())) {
+                CardEdition ed = StaticData.instance().getEditions().get(pc.getEdition());
+                if (ed != null && (first == null || ed.getDate().before(first.getDate()))) {
+                    first = ed;
+                }
+            }
+            if (first == null || !first.getCode().equals(setCode)) {
                 return false;
             }
         } else if (property.startsWith("inZone")) {
