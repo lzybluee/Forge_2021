@@ -289,6 +289,7 @@ public abstract class GameLobby implements IHasGameType {
         default:
             break;
         }
+        saveVariants();
         updateView(true);
     }
 
@@ -311,11 +312,24 @@ public abstract class GameLobby implements IHasGameType {
                 currentGameType = GameType.Constructed;
             }
         }
+        saveVariants();
         updateView(true);
     }
 
     public void clearVariants() {
         data.appliedVariants.clear();
+        saveVariants();
+    }
+
+    private void saveVariants() {
+        final StringBuilder variants = new StringBuilder();
+        for (final GameType variant : data.appliedVariants) {
+            if (variants.length() > 0)
+                variants.append(',');
+            variants.append(variant.name());
+        }
+        FModel.getPreferences().setPref(FPref.SUBMENU_VARIANTS, variants.toString());
+        FModel.getPreferences().save();
     }
 
     public Iterable<GameType> getAppliedVariants() {

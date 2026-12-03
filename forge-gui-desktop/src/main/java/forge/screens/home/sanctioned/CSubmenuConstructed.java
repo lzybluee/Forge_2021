@@ -5,9 +5,12 @@ import java.util.List;
 
 import javax.swing.JMenu;
 
+import forge.game.GameType;
 import forge.gui.framework.ICDoc;
+import forge.localinstance.properties.ForgePreferences.FPref;
 import forge.menus.IMenuProvider;
 import forge.menus.MenuUtil;
+import forge.model.FModel;
 import forge.screens.home.CLobby;
 
 /**
@@ -42,6 +45,9 @@ public enum CSubmenuConstructed implements ICDoc, IMenuProvider {
     @Override
     public void initialize() {
         lobby.initialize();
+        for (final GameType variant : GameType.listValueOf(FModel.getPreferences().getPref(FPref.SUBMENU_VARIANTS))) {
+            view.lobby.applyVariant(variant);
+        }
     }
 
     /* (non-Javadoc)

@@ -30,7 +30,7 @@ public enum VSubmenuConstructed implements IVSubmenu<CSubmenuConstructed> {
     // Fields used with interface IVDoc
     private DragCell parentCell;
     private final DragTab tab = new DragTab(localizer.getMessage("lblConstructedMode"));
-    private final GameLobby lobby = new LocalLobby();
+    final GameLobby lobby = new LocalLobby();
     private final VLobby vLobby = new VLobby(lobby);
     VSubmenuConstructed() {
         lobby.setListener(vLobby);

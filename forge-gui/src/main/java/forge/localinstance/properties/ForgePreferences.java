@@ -200,6 +200,7 @@ public class ForgePreferences extends PreferencesStore<ForgePreferences.FPref> {
         PLAY_ONLINE_SCREEN("Lobby"),
 
         SUBMENU_CURRENTMENU ("CONSTRUCTED"),
+        SUBMENU_VARIANTS(""),
         SUBMENU_SANCTIONED ("true"),
         SUBMENU_ONLINE ("false"),
         SUBMENU_GAUNTLET ("false"),
