@@ -2,6 +2,7 @@ package forge.item;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Random;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -10,7 +11,6 @@ import forge.card.CardEdition;
 import forge.card.CardRarity;
 import forge.card.CardRules;
 import forge.card.ColorSet;
-import forge.util.MyRandom;
 
 public class PaperToken implements InventoryItemFromSet, IPaperCard {
     private String name;
@@ -172,7 +172,7 @@ public class PaperToken implements InventoryItemFromSet, IPaperCard {
     // InventoryItem
     @Override
     public String getImageKey(boolean altState) {
-        int idx = MyRandom.getRandom().nextInt(artIndex);
+        int idx = new Random().nextInt(artIndex);
         return getImageKey(idx);
     }
 

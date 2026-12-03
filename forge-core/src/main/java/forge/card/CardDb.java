@@ -29,7 +29,6 @@ import forge.item.IPaperCard;
 import forge.item.PaperCard;
 import forge.util.CollectionSuppliers;
 import forge.util.Lang;
-import forge.util.MyRandom;
 import forge.util.TextUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -741,7 +740,7 @@ public final class CardDb implements ICardDatabase, IDeckGenPool {
             return cr.isFoil ? cards.get(0).getFoiled() : cards.get(0);
 
         if (!artPref.latestFirst) {
-            return cards.get(MyRandom.getRandom().nextInt(cards.size()));
+            return cards.get(new Random().nextInt(cards.size()));
         }
 
         /* 2. Retrieve cards based of [Frame]Set Preference

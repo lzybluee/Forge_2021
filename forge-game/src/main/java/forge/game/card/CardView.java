@@ -4,6 +4,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 
 import forge.game.spellability.AbilityManaPart;
@@ -328,7 +329,7 @@ public class CardView extends GameEntityView {
         set(TrackableProperty.Damage, c.getDamage());
         updateLethalDamage(c);
         //update CrackOverlay (currently 16 overlays)
-        set(TrackableProperty.CrackOverlay, c.getDamage() > 0 ? MyRandom.getRandom().nextInt(16) : 0);
+        set(TrackableProperty.CrackOverlay, c.getDamage() > 0 ? new Random().nextInt(16) : 0);
     }
 
     public int getAssignedDamage() {

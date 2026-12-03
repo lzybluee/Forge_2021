@@ -965,9 +965,7 @@ public final class CardEdition implements Comparable<CardEdition> {
                     .getFoilType();
         }
         if (foilType != FoilType.NOT_SUPPORTED) {
-            return foilType == FoilType.MODERN
-                    ? MyRandom.getRandom().nextInt(9) +  1
-                    : MyRandom.getRandom().nextInt(9) + 11;
+            return new Random().nextInt(9) + (foilType == FoilType.MODERN ? 1 : 11);
         }
         return 0;
     }

@@ -68,6 +68,12 @@ public class Match {
     }
 
     public Game createGame() {
+        StringBuilder desc = new StringBuilder();
+        for (RegisteredPlayer psc : players) {
+            desc.append(psc.getDeck().getName()).append('|');
+        }
+        desc.append(gameOutcomes.size() + 1);
+        MyRandom.updateSeed(desc.toString());
         return new Game(players, rules, this);
     }
 
@@ -195,13 +201,15 @@ public class Match {
     private static void preparePlayerZone(Player player, final ZoneType zoneType, CardPool section, boolean canRandomFoil) {
         PlayerZone library = player.getZone(zoneType);
         List<Card> newLibrary = new ArrayList<>();
-        for (final Entry<PaperCard, Integer> stackOfCards : section) {
+        List<Entry<PaperCard, Integer>> entries = Lists.newArrayList(section);
+        entries.sort(Map.Entry.comparingByKey());
+        for (final Entry<PaperCard, Integer> stackOfCards : entries) {
             final PaperCard cp = stackOfCards.getKey();
             for (int i = 0; i < stackOfCards.getValue(); i++) {
                 final Card card = Card.fromPaperCard(cp, player);
 
                 // Assign card-specific foiling or random foiling on approximately 1:20 cards if enabled
-                if (cp.isFoil() || (canRandomFoil && MyRandom.percentTrue(5))) {
+                if (cp.isFoil() || (canRandomFoil && new Random().nextInt(100) < 5)) {
                     card.setRandomFoil();
                 }
 

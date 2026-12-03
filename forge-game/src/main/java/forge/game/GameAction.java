@@ -2011,7 +2011,7 @@ public class GameAction {
 
         //shuffle
         List<Card> shuffledCards = Lists.newArrayList(p1.getZone(ZoneType.Library).getCards().threadSafeIterable());
-        Collections.shuffle(shuffledCards);
+        Collections.shuffle(shuffledCards, MyRandom.getRandom());
 
         //check a second hand
         List<Card> hand2 = shuffledCards.subList(0,p1.getMaxHandSize());
@@ -2134,6 +2134,7 @@ public class GameAction {
             return players.get(0);
         }
 
+        String matchPlayer = "Start player -> ";
         boolean isFirstGame = lastGameOutcome == null;
         if (isFirstGame || lastGameOutcome.getWinCondition() == GameEndReason.Draw) {
             FCollection<Player> humanPlayers = new FCollection<Player>();
@@ -2147,16 +2148,20 @@ public class GameAction {
             }
             if("Human".equals(startPlayer)) {
                 goesFirst = Aggregates.random(humanPlayers);
+                matchPlayer = "Player start -> ";
             } else if("AI".equals(startPlayer)) {
                 goesFirst = Aggregates.random(aiPlayers);
+                matchPlayer = "Opponent start -> ";
             } else {
                 game.fireEvent(new GameEventFlipCoin()); // Play the Flip Coin sound
                 goesFirst = Aggregates.random(game.getPlayers());
+                matchPlayer = "Random player start -> ";
             }
         } else {
             for (Player p : game.getPlayers()) {
                 if (!lastGameOutcome.isWinner(p.getRegisteredPlayer())) {
                     goesFirst = p;
+                    matchPlayer = "Loser start -> ";
                     break;
                 }
             }
@@ -2166,6 +2171,11 @@ public class GameAction {
             // This happens in hotseat matches when 2 equal lobbyplayers play.
             // Noone of them has lost, so cannot decide who goes first .
             goesFirst = Aggregates.random(game.getPlayers()); // does not really matter who plays first - it's controlled from the same computer.
+        }
+
+        matchPlayer += goesFirst.getName();
+        if (game.getMaingame() == null) {
+            MyRandom.saveSeed(matchPlayer);
         }
 
         for (Player p : game.getPlayers()) {

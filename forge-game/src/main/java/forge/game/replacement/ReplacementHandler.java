@@ -725,7 +725,7 @@ public class ReplacementHandler {
         }
 
         // Map of all executed replacement effect for DamageDone event, including run params
-        Map<ReplacementEffect, List<Map<AbilityKey, Object>>> executedDamageMap = new HashMap<>();
+        Map<ReplacementEffect, List<Map<AbilityKey, Object>>> executedDamageMap = new LinkedHashMap<>();
 
         // First, gather all possible replacement effects
         getPossibleReplaceDamageList(players, isCombat, damageMap, cause);

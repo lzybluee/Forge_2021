@@ -17,8 +17,17 @@
  */
 package forge.util;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.security.SecureRandom;
+import java.util.Date;
 import java.util.Random;
+import java.util.Vector;
 
 /**
  * <p>
@@ -32,6 +41,96 @@ import java.util.Random;
 public class MyRandom {
     /** Constant <code>random</code>. */
     private static Random random = new SecureRandom();
+
+    private static long currentSeed;
+    private static String matchDesc = "";
+    private static Vector<String> loadedSeeds = null;
+
+    public static void saveSeed(String startPlayer) {
+        String seed = String.format("%016x", currentSeed);
+        try {
+            FileOutputStream stream = new FileOutputStream("save.txt", true);
+            OutputStreamWriter writer = new OutputStreamWriter(stream);
+            BufferedWriter buf = new BufferedWriter(writer);
+            buf.write(new Date().toString());
+            buf.newLine();
+            buf.write(matchDesc);
+            buf.newLine();
+            buf.write(startPlayer);
+            buf.newLine();
+            buf.write(seed);
+            buf.newLine();
+            buf.newLine();
+            buf.close();
+            writer.close();
+            stream.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static Long loadSeed() {
+        if(!new File("load.txt").exists()) {
+            return null;
+        }
+        if(loadedSeeds == null) {
+            loadedSeeds = new Vector<>();
+            try {
+                FileInputStream stream = new FileInputStream("load.txt");
+                InputStreamReader reader = new InputStreamReader(stream);
+                BufferedReader buf = new BufferedReader(reader);
+                String line = null;
+                while((line = buf.readLine()) != null) {
+                    if(line.length() == 16 && !line.contains(":") && !line.contains("|") && !line.contains("->")) {
+                        loadedSeeds.add(line);
+                    }
+                }
+                buf.close();
+                reader.close();
+                stream.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        if(!loadedSeeds.isEmpty()) {
+            String seed = loadedSeeds.get(0);
+            loadedSeeds.remove(0);
+            return Long.parseUnsignedLong(seed, 16);
+        }
+        return null;
+    }
+
+    public static void reloadSeed() {
+        if(loadedSeeds != null) {
+            loadedSeeds.clear();
+            loadedSeeds = null;
+        }
+    }
+
+    public static boolean hasSeed() {
+        File file = new File("load.txt");
+        return file.exists();
+    }
+
+    public static void deleteSeed() {
+        File file = new File("load.txt");
+        if(file.exists()) {
+            file.delete();
+        }
+    }
+
+    public static void updateSeed(String desc) {
+        Long loadSeed = loadSeed();
+        if(loadSeed == null) {
+            currentSeed = new SecureRandom().nextLong();
+            matchDesc = "";
+        } else {
+            currentSeed = loadSeed;
+            matchDesc = "Loaded seed -> ";
+        }
+        matchDesc += desc;
+        random = new Random(currentSeed);
+    }
 
     /**
      * <p>

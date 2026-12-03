@@ -16,7 +16,7 @@ import forge.game.zone.ZoneType;
 
 public class CardZoneTable extends ForwardingTable<ZoneType, ZoneType, CardCollection> {
     // TODO use EnumBasedTable if exist
-    private Table<ZoneType, ZoneType, CardCollection> dataMap = HashBasedTable.create();
+    private Table<ZoneType, ZoneType, CardCollection> dataMap = TreeBasedTable.create();
 
     public CardZoneTable(Table<ZoneType, ZoneType, CardCollection> cardZoneTable) {
         this.putAll(cardZoneTable);
