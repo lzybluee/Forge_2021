@@ -240,7 +240,6 @@ public abstract class InputPayMana extends InputSyncronizedBase {
             boolean guessAbilityWithRequiredColors = true;
             SpellAbility priorAbility = null;
             int amountOfMana = -1;
-            boolean hasSpecialEffect = false;
             boolean canProduceMoreMana = false;
 
             for (SpellAbility ma : getAllManaAbilities(card)) {
@@ -301,13 +300,8 @@ public abstract class InputPayMana extends InputSyncronizedBase {
                     canProduceMoreMana = true;
                 }
 
-                if(ma.hasParam("AddsNoCounter")) {
-                    hasSpecialEffect = true;
-                }
-
                 // skip express mana if the ability is not undoable or reusable
-                if (!ma.isUndoable() || !ma.getPayCosts().isRenewableResource() || ma.getSubAbility() != null
-                        || ma.isManaCannotCounter(saPaidFor)) {
+                if (!ma.isUndoable() || !ma.getPayCosts().isRenewableResource() || ma.getSubAbility() != null) {
                     guessAbilityWithRequiredColors = false;
                 }
             }
@@ -334,7 +328,6 @@ public abstract class InputPayMana extends InputSyncronizedBase {
             }
 
             boolean choice = true;
-            boolean isPayingGeneric = false;
             if (guessAbilityWithRequiredColors) {
                 // express Mana Choice
                 if (colorNeeded == 0) {
@@ -342,7 +335,6 @@ public abstract class InputPayMana extends InputSyncronizedBase {
                     //avoid unnecessary prompt by pretending we need White
                     //for the sake of "Add one mana of any color" effects
                     colorNeeded = MagicColor.WHITE;
-                    isPayingGeneric = true; // for further processing
                 }
                 else {
                     final HashMap<SpellAbilityView, SpellAbility> colorMatches = new HashMap<>();
@@ -362,10 +354,6 @@ public abstract class InputPayMana extends InputSyncronizedBase {
                         abilitiesMap = colorMatches;
                     }
                 }
-            }
-
-            if (hasSpecialEffect && isPayingGeneric) {
-                choice = true;
             }
 
             if (canProduceMoreMana && priorAbility != null) {
