@@ -553,6 +553,7 @@ public class CardPanel extends SkinnedPanel implements CardContainer, IDisposabl
         int abiX = cardXOffset + (cardWidth / 2) + (cardWidth / 3);
         int abiSpace = (cardWidth / 7);
         int abiY = cardWidth < 200 ? cardYOffset + 25 : cardYOffset + 50;
+        final boolean oldFlash = hasFlash;
         hasFlash = false;
         if (showAbilityIcons()) {
             if (ZoneType.Battlefield.equals(card.getZone())) {
@@ -753,6 +754,9 @@ public class CardPanel extends SkinnedPanel implements CardContainer, IDisposabl
                     }
                 }
             }
+        }
+        if (hasFlash != oldFlash) {
+            repaint();
         }
     }
 
