@@ -348,7 +348,7 @@ public class ComputerUtilCard {
         Card cheapest = null;
     
         for (Card c : all) {
-            if (cheapest == null || c.getManaCost().getCMC() <= cheapest.getManaCost().getCMC()) {
+            if (cheapest == null || c.getManaCost().getCMC() < cheapest.getManaCost().getCMC()) {
                 cheapest = c;
             }
         }
@@ -723,7 +723,7 @@ public class ComputerUtilCard {
                 curCMC += Aggregates.sum(auras, CardPredicates.Accessors.fnGetCmc) + auras.size();
             }
 
-            if (curCMC >= bigCMC) {
+            if (curCMC > bigCMC) {
                 bigCMC = curCMC;
                 biggest = card;
             }
