@@ -134,7 +134,10 @@ public class ManaCostBeingPaid {
      */
     public ManaCostBeingPaid(ManaCostBeingPaid manaCostBeingPaid) {
         for (Entry<ManaCostShard, ShardCount> m : manaCostBeingPaid.unpaidShards.entrySet()) {
-            unpaidShards.put(m.getKey(), new ShardCount(m.getValue()));
+            final ShardCount sc = m.getValue();
+            if (sc != null) {
+                unpaidShards.put(m.getKey(), new ShardCount(sc));
+            }
         }
         if (manaCostBeingPaid.xManaCostPaidByColor != null) {
             xManaCostPaidByColor = Maps.newHashMap(manaCostBeingPaid.xManaCostPaidByColor);
@@ -648,9 +651,10 @@ public class ManaCostBeingPaid {
             if (shard == ManaCostShard.GENERIC) {
                 continue;
             }
-            
+
             final String str = shard.toString();
-            final int count = unpaidShards.get(shard).totalCount;
+            final ShardCount sc = unpaidShards.get(shard);
+            final int count = sc == null ? 0 : sc.totalCount;
             for (int i = 0; i < count; i++) {
                 sb.append(str);
             }
