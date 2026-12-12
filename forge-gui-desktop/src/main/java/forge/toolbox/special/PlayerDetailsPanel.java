@@ -9,6 +9,7 @@ import java.util.List;
 
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -227,6 +228,7 @@ public class PlayerDetailsPanel extends JPanel {
                     .fontAlign(SwingConstants.RIGHT));
 
             this.tooltip = tooltip;
+            setBorder(new EmptyBorder(0, 0, 0, 3));
             setFocusable(false);
         }
 
