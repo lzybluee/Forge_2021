@@ -18,6 +18,7 @@
 package forge.screens.match.views;
 
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -28,6 +29,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
+import javax.swing.text.DefaultCaret;
 
 import forge.game.card.CardView;
 import forge.gui.framework.DragCell;
@@ -107,6 +109,12 @@ public class VPrompt implements IVDoc<CPrompt> {
         tarMessage.setMargin(new Insets(3, 3, 3, 3));
         tarMessage.getAccessibleContext().setAccessibleName("Prompt");
         tarMessage.setFocusable(true); // Allow tab to navigate to the prompt.
+        tarMessage.setHighlighter(null);
+        tarMessage.setCaret(new DefaultCaret() {
+            @Override
+            public void paint(final Graphics g) {
+            }
+        });
         messageScroller.getViewport().getView().addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(final MouseEvent e) {

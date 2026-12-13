@@ -20,6 +20,7 @@ package forge.gui;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.event.MouseListener;
 
 import javax.swing.BorderFactory;
@@ -27,6 +28,7 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.DefaultCaret;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -97,6 +99,12 @@ public class CardDetailPanel extends SkinnedPanel {
         cdArea.setBorder(new EmptyBorder(2, 6, 2, 6));
         cdArea.setOpaque(false);
         cdArea.setFocusable(true);
+        cdArea.setHighlighter(null);
+        cdArea.setCaret(new DefaultCaret() {
+            @Override
+            public void paint(final Graphics g) {
+            }
+        });
         cdArea.getAccessibleContext().setAccessibleName("Card textbox");
         scrArea = new FScrollPane(cdArea, false);
 
