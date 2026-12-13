@@ -90,6 +90,11 @@ public final class CardPicturePanel extends JPanel implements ImageFetcher.Callb
         this.mayView = mayView;
 
         final BufferedImage image = getImage();
+        if (image == null && display == null) {
+            this.currentImage = null;
+            this.panel.setImage(null, getAutoSizeImageMode());
+            return;
+        }
         if (image != null && image != this.currentImage) {
             if (displayed instanceof PaperCard) {
                 ColorModel cm = image.getColorModel();

@@ -3,6 +3,7 @@ package forge.screens.match.controllers;
 import forge.game.GameView;
 import forge.game.card.Card;
 import forge.game.card.CardView;
+import forge.gui.FThreads;
 import forge.gui.interfaces.IMayViewCards;
 import forge.item.IPaperCard;
 import forge.item.InventoryItem;
@@ -88,6 +89,17 @@ public class CDetailPicture {
 
     public void setGameView(final GameView gameView) {
         cDetail.getView().setGameView(gameView);
+        currentView = null;
+        isDisplayAlt = false;
+        alwaysDisplayAlt = false;
+
+        FThreads.invokeInEdtNowOrLater(new Runnable() {
+            @Override public final void run() {
+                cDetail.getView().getLblFlipcard().setVisible(false);
+                cDetail.getView().getPnlDetail().reset();
+                cPicture.showCard(null, false, true, false);
+            }
+        });
     }
 
     void flip() {

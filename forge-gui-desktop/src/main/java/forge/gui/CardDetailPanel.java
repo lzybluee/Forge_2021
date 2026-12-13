@@ -187,6 +187,24 @@ public class CardDetailPanel extends SkinnedPanel {
         setCard(card, true, false);
     }
 
+    public final void reset() {
+        cdArea.setText("");
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                nameCostLabel.setText("");
+                typeLabel.setText("");
+                powerToughnessLabel.setText("");
+                idLabel.setText("");
+                setInfoLabel.setText("");
+                setInfoLabel.setToolTipText("");
+                setInfoLabel.setOpaque(false);
+                setInfoLabel.setBorder(null);
+                updateBorder(null, false);
+            }
+        });
+    }
+
     public final void setCard(final CardView card, final boolean mayView, final boolean isInAltState) {
         typeLabel.setVisible(true);
         powerToughnessLabel.setVisible(true);
