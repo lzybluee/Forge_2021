@@ -1061,7 +1061,7 @@ public class FSkin {
 
     private static void addEncodingSymbol(final String key, final FSkinProp skinProp) {
         final String path = ForgeConstants.CACHE_SYMBOLS_DIR + "/" + key.replace("/", "") + ".png";
-        getImage(skinProp).save(path, SYMBOL_WIDTH, SYMBOL_HEIGHT);
+        getImage(skinProp).save(path, SYMBOL_WIDTH * 2, SYMBOL_HEIGHT * 2);
     }
 
     public static String encodeSymbols(String str, final boolean formatReminderText) {
