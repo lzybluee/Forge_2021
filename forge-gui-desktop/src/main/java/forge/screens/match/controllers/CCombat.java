@@ -64,6 +64,11 @@ public class CCombat implements ICDoc {
         this.combat = combat;
     }
 
+    public void reset() {
+        this.combat = null;
+        view.resetTitle();
+    }
+
     private static String getCombatDescription(final CombatView localCombat) {
         final StringBuilder display = new StringBuilder();
 

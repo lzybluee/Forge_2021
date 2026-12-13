@@ -229,6 +229,7 @@ public final class CMatchUI
 
         cDetailPicture.setGameView(gameView0);
         screen.setTabCaption(gameView0.getTitle());
+        cCombat.reset();
         if (sortedPlayers != null) {
             FThreads.invokeInEdtNowOrLater(new Runnable() {
                 @Override public final void run() {

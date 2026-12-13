@@ -110,10 +110,11 @@ public class VCombat implements IVDoc<CCombat> {
 
     /** @param s0 &emsp; {@link java.lang.String} */
     public void updateCombat(final int cntAttackers, final String desc) {
+        tab.setText(cntAttackers > 0 ? (Localizer.getInstance().getMessage("lblCombatTab") + " : " + cntAttackers) : Localizer.getInstance().getMessage("lblCombatTab"));
+
         // No need to update this unless it's showing
         if (!this.equals(parentCell.getSelected())) { return; }
 
-        tab.setText(cntAttackers > 0 ? (Localizer.getInstance().getMessage("lblCombatTab") + " : " + cntAttackers) : Localizer.getInstance().getMessage("lblCombatTab"));
         tar.setText(desc);
 
         SwingUtilities.invokeLater(new Runnable() {
@@ -122,5 +123,9 @@ public class VCombat implements IVDoc<CCombat> {
                 scrollPane.scrollToTop();
             }
         });
+    }
+
+    public void resetTitle() {
+        tab.setText(Localizer.getInstance().getMessage("lblCombatTab"));
     }
 }
