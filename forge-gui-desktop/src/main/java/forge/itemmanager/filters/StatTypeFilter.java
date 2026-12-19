@@ -44,8 +44,9 @@ public abstract class StatTypeFilter<T extends InventoryItem> extends ToggleButt
         }
         tooltip.append(")");
 
-        int imageSize = Math.round(18 * GuiBase.getInterface().getScreenScale());
-        final FLabel button = addToggleButton(widget, FSkin.getImage(st.skinProp, imageSize, imageSize), tooltip.toString());
+        int iconSize = 18;
+        int imageSize = Math.round(iconSize * GuiBase.getInterface().getScreenScale());
+        final FLabel button = addToggleButton(widget, FSkin.getImage(st.skinProp, imageSize, imageSize), iconSize, tooltip.toString());
         buttonMap.put(st, button);
 
         //hook so right-clicking a button toggles itself on and toggles off all other buttons

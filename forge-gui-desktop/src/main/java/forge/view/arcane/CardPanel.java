@@ -528,23 +528,23 @@ public class CardPanel extends SkinnedPanel implements CardContainer, IDisposabl
         final int ySymbols = (cardYOffset + cardHeight) - (cardHeight / 8) - 16;
 
         if (card.isAttacking()) {
-            CardFaceSymbols.drawSymbol("attack", g, combatXSymbols, ySymbols);
+            CardFaceSymbols.drawSymbol("attack", g, combatXSymbols, ySymbols, 32);
         }
         else if (card.isBlocking()) {
-            CardFaceSymbols.drawSymbol("defend", g, combatXSymbols, ySymbols);
+            CardFaceSymbols.drawSymbol("defend", g, combatXSymbols, ySymbols, 32);
         }
 
         if (card.isSick()) {
-            CardFaceSymbols.drawSymbol("summonsick", g, stateXSymbols, ySymbols);
+            CardFaceSymbols.drawSymbol("summonsick", g, stateXSymbols, ySymbols, 32);
         }
 
         if (card.isPhasedOut()) {
-            CardFaceSymbols.drawSymbol("phasing", g, stateXSymbols, ySymbols);
+            CardFaceSymbols.drawSymbol("phasing", g, stateXSymbols, ySymbols, 32);
         }
 
         if (matchUI.isUsedToPay(card)) {
             CardFaceSymbols.drawSymbol("sacrifice", g, (cardXOffset + (cardWidth / 2)) - 20,
-                    (cardYOffset + (cardHeight / 2)) - 20);
+                    (cardYOffset + (cardHeight / 2)) - 20, 40);
         }
 
         //Ability Icons
@@ -889,13 +889,13 @@ public class CardPanel extends SkinnedPanel implements CardContainer, IDisposabl
         final int yCounters = (cardYOffset + cardHeight) - (cardHeight / 3) - 40;
 
         if (counters == 1) {
-            CardFaceSymbols.drawSymbol("counters1", g, cardXOffset - 15, yCounters);
+            CardFaceSymbols.drawSymbol("counters1", g, cardXOffset - 15, yCounters, 80);
         } else if (counters == 2) {
-            CardFaceSymbols.drawSymbol("counters2", g, cardXOffset - 15, yCounters);
+            CardFaceSymbols.drawSymbol("counters2", g, cardXOffset - 15, yCounters, 80);
         } else if (counters == 3) {
-            CardFaceSymbols.drawSymbol("counters3", g, cardXOffset - 15, yCounters);
+            CardFaceSymbols.drawSymbol("counters3", g, cardXOffset - 15, yCounters, 80);
         } else if (counters > 3) {
-            CardFaceSymbols.drawSymbol("countersMulti", g, cardXOffset - 15, yCounters);
+            CardFaceSymbols.drawSymbol("countersMulti", g, cardXOffset - 15, yCounters, 80);
         }
     }
 

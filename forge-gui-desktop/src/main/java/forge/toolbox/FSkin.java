@@ -104,6 +104,7 @@ import javax.swing.text.JTextComponent;
 
 import forge.Singletons;
 import forge.gui.FThreads;
+import forge.gui.GuiBase;
 import forge.gui.GuiUtils;
 import forge.gui.framework.ILocalRepaint;
 import forge.localinstance.properties.ForgeConstants;
@@ -1061,7 +1062,8 @@ public class FSkin {
 
     private static void addEncodingSymbol(final String key, final FSkinProp skinProp) {
         final String path = ForgeConstants.CACHE_SYMBOLS_DIR + "/" + key.replace("/", "") + ".png";
-        getImage(skinProp).save(path, SYMBOL_WIDTH * 2, SYMBOL_HEIGHT * 2);
+        final int scaledSize = Math.round(SYMBOL_WIDTH * GuiBase.getInterface().getScreenScale());
+        getImage(skinProp).save(path, scaledSize, scaledSize);
     }
 
     public static String encodeSymbols(String str, final boolean formatReminderText) {

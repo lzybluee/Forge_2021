@@ -332,7 +332,9 @@ public class FPanel extends FPanelBase implements ILocalRepaint {
     }
 
     private void drawForegroundStretched(final Graphics2D g2d0) {
+        g2d0.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g2d0.drawImage(foregroundImage, 0, 0, pnlW, pnlH, 0, 0, imgW, imgH, null);
+        g2d0.getRenderingHints().remove(RenderingHints.KEY_INTERPOLATION);
     }
 
     private void drawBorder(final Graphics2D g2d0) {
